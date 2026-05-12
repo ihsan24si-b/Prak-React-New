@@ -1,0 +1,81 @@
+import { Link } from "react-router-dom";
+import { MdSpaceDashboard } from "react-icons/md";
+import { IoIosList } from "react-icons/io";
+import { RiCustomerServiceFill } from "react-icons/ri";
+import { FaPlus } from "react-icons/fa";
+
+export default function Sidebar() {
+  return (
+    <div className="flex min-h-screen w-90 flex-col bg-white p-10 shadow-lg">
+      {/* Logo Section */}
+      <div className="flex flex-col">
+        <span className="font-poppins text-[48px] font-bold text-gray-900 leading-tight">
+          Sedap<b className="text-hijau">.</b>
+        </span>
+        <span className="font-semibold text-gray-400">
+          Modern Admin Dashboard
+        </span>
+      </div>
+
+      {/* List Menu Section */}
+      <div className="mt-10 flex-1">
+        <ul className="space-y-3">
+          <li>
+            <Link
+              to="/"
+              className="flex items-center rounded-xl p-4 font-medium text-gray-600 transition-all hover:bg-green-200 hover:text-hijau hover:font-extrabold cursor-pointer"
+            >
+              <MdSpaceDashboard className="mr-4 text-xl" /> Dashboard
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/orders"
+              className="flex items-center rounded-xl p-4 font-medium text-gray-600 transition-all hover:bg-green-200 hover:text-hijau hover:font-extrabold cursor-pointer"
+            >
+              <IoIosList className="mr-4 text-xl" /> Orders
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/customers"
+              className="flex items-center rounded-xl p-4 font-medium text-gray-600 transition-all hover:bg-green-200 hover:text-hijau hover:font-extrabold cursor-pointer"
+            >
+              <RiCustomerServiceFill className="mr-4 text-xl" /> Customers
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      {/* Footer Section */}
+      <div className="mt-auto">
+        <div className="bg-hijau px-4 py-6 rounded-md shadow-lg mb-10 flex items-center justify-between">
+          <div className="text-white text-sm max-w-[180px]">
+            <span className="block leading-snug">
+              Please organize your menus through button below!
+            </span>
+            <div className="flex justify-center items-center p-2 mt-3 bg-white rounded-md cursor-pointer hover:bg-gray-100 transition-colors">
+              <span className="text-gray-600 flex items-center font-bold text-xs">
+                <FaPlus className="mr-2" /> Add Menus
+              </span>
+            </div>
+          </div>
+          <img
+            className="w-20 rounded-full ml-2 object-cover"
+            src="/img/image.png"
+            alt="footer avatar"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <span className="font-bold text-gray-400 block text-sm">
+            Sedap Restaurant Admin Dashboard
+          </span>
+          <p className="font-light text-gray-400 text-xs">
+            &copy; 2025 All Right Reserved
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
